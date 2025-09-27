@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>"
+        type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AarogyaTech - AI Voice Assistant for Student Mental Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f3f4f6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Overlay Styles */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-container {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            backdrop-filter: blur(20px);
+        }
+
+        .login-header h1 {
+            color: #c084fc;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .login-header p {
+            color: #9ca3af;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .login-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .login-option-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(219, 39, 119, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .login-option-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc;
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.2);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .login-option-card h3 {
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        .login-option-card p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .login-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c084fc;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.7);
+            color: #f3f4f6;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c084fc;
+            box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.1);
+        }
+
+        .login-btn,
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover,
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .back-btn {
+            background: rgba(107, 114, 128, 0.2);
+            border: 1px solid rgba(107, 114, 128, 0.3);
+            color: #9ca3af;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(107, 114, 128, 0.3);
+            color: #f3f4f6;
+        }
+
+        .register-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .register-link p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+        }
+
+        .language-btn {
+            padding: 8px 16px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #9ca3af;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .language-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+            border-color: #c084fc;
+        }
+
+        .language-btn:hover {
+            color: #f3f4f6;
+            border-color: #c084fc;
+        }
+
+        /* User Info Bar */
+        .user-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fee2e2;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #c084fc 0%, #f472b6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #fca5a5;
+        }
+
+        .emergency-banner a {
+            color: #f87171;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .emergency-banner a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #9ca3af;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            color: #c084fc;
+            border-color: #c084fc;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+            border-color: #c084fc;
+        }
+
+        /* Content Areas */
+        .content-area {
+            display: none;
+            background: rgba(30, 41, 59, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(10px);
+            min-height: 600px;
+        }
+
+        .content-area.active {
+            display: block;
+        }
+
+        .content-area h2 {
+            color: #c084fc;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        /* Chat Styles */
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .chat-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ai-language-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-language-selector select {
+            padding: 8px 12px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #f3f4f6;
+            border-radius: 6px;
+        }
+
+        .control-btn {
+            padding: 8px 15px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #9ca3af;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .control-btn:hover {
+            color: #c084fc;
+            border-color: #c084fc;
+        }
+
+        .chat-container {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .chat-messages {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: rgba(30, 41, 59, 0.7);
+            color: #e5e7eb;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        /* Voice Mode Selector */
+        .voice-mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #9ca3af;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .mode-btn:hover {
+            color: #c084fc;
+            border-color: #c084fc;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+            border-color: #c084fc;
+        }
+
+        /* Enhanced Chat Input */
+        .enhanced-chat-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .enhanced-chat-input input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f3f4f6;
+            font-size: 1rem;
+            padding: 8px 15px;
+        }
+
+        .enhanced-chat-input input::placeholder {
+            color: #6b7280;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .voice-btn,
+        .stop-voice-btn,
+        .voice-to-text-btn {
+            padding: 8px 12px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .voice-btn:hover,
+        .stop-voice-btn:hover,
+        .voice-to-text-btn:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: #e879f9;
+        }
+
+        .send-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Voice Indicators */
+        .voice-indicator,
+        .playback-indicator,
+        .voice-ready-indicator {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            color: #c084fc;
+            font-size: 0.9rem;
+        }
+
+        .recording-dot,
+        .sound-wave,
+        .ready-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c084fc;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .processing-indicator {
+            display: none;
+            color: #f59e0b;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .audio-queue-indicator {
+            display: none;
+            color: #6b7280;
+            font-size: 0.8rem;
+        }
+
+        .voice-error {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Audio Controls */
+        .audio-progress-container {
+            margin-top: 15px;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .audio-progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(107, 114, 128, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .audio-progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .audio-time-display {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .audio-control-btn {
+            padding: 8px 12px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #9ca3af;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .audio-control-btn:hover {
+            color: #c084fc;
+            border-color: #c084fc;
+        }
+
+        .volume-control,
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-control input[type="range"],
+        .speed-control input[type="range"] {
+            width: 80px;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .booking-form label {
+            display: block;
+            color: #c084fc;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.7);
+            color: #f3f4f6;
+            font-size: 1rem;
+        }
+
+        .booking-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Resources Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(219, 39, 119, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc;
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.2);
+        }
+
+        .resource-card h3 {
+            color: #c084fc;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .resource-card p {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .resource-detail {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .exercise-card,
+        .tip-box {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #c084fc;
+        }
+
+        .exercise-steps,
+        .tip-box ul {
+            padding-left: 20px;
+            color: #e5e7eb;
+            line-height: 1.8;
+        }
+
+        .exercise-steps li,
+        .tip-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Assessment Styles */
+        .assessment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .assessment-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(219, 39, 119, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assessment-card:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc;
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.2);
+        }
+
+        .assessment-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .assessment-card h3 {
+            color: #c084fc;
+            margin-bottom: 15px;
+        }
+
+        .assessment-card p {
+            color: #9ca3af;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .assessment-time {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .assessment-disclaimer {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .assessment-disclaimer h4 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .assessment-disclaimer p {
+            color: #f59e0b;
+            margin: 0;
+        }
+
+        .assessment-detail {
+            display: none;
+        }
+
+        .assessment-intro {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .assessment-form {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(107, 114, 128, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-container h4 {
+            color: #c084fc;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e5e7eb;
+        }
+
+        .options label:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #c084fc;
+        }
+
+        .options input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .assessment-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .nav-btn-prev,
+        .nav-btn-next,
+        .submit-assessment-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn-prev {
+            background: rgba(107, 114, 128, 0.2);
+            color: #9ca3af;
+            border: 1px solid rgba(107, 114, 128, 0.3);
+        }
+
+        .nav-btn-prev:hover {
+            background: rgba(107, 114, 128, 0.3);
+            color: #f3f4f6;
+        }
+
+        .nav-btn-next,
+        .submit-assessment-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+        }
+
+        .nav-btn-next:hover,
+        .submit-assessment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .results-summary {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .score-display {
+            text-align: center;
+        }
+
+        .score-circle {
+            margin-bottom: 15px;
+        }
+
+        .score-bar {
+            background: rgba(107, 114, 128, 0.3);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .interpretation,
+        .recommendations {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .interpretation h4,
+        .recommendations h4 {
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        .recommendations ul {
+            color: #e5e7eb;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        .recommendations li {
+            margin-bottom: 8px;
+        }
+
+        .urgent-notice {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .urgent-notice h4 {
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+
+        .urgent-notice p {
+            color: #fca5a5;
+            margin: 0;
+        }
+
+        .assessment-meta {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .history-container {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .history-item {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+        }
+
+        /* Meditation Timer */
+        .meditation-timer {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .timer-display {
+            font-size: 3rem;
+            color: #c084fc;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-btn {
+            padding: 10px 20px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .timer-btn:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: #e879f9;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .video-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .video-card h4 {
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        .video-card p {
+            color: #9ca3af;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(139, 92, 246, 0.2);
+            color: #c084fc;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .video-link:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: #e879f9;
+        }
+
+        /* Forum Styles */
+        .forum-posts {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .forum-post {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c084fc;
+        }
+
+        .forum-post h4 {
+            color: #c084fc;
+            margin-bottom: 8px;
+        }
+
+        .post-meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .forum-post p {
+            color: #e5e7eb;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .support-btn,
+        .reply-btn {
+            padding: 6px 12px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #c084fc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .support-btn:hover,
+        .reply-btn:hover {
+            background: rgba(139, 92, 246, 0.3);
+            color: #e879f9;
+        }
+
+        .support-btn.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            color: white;
+        }
+
+        .emergency-card {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .emergency-card h4 {
+            color: #ef4444;
+            margin-bottom: 15px;
+        }
+
+        .emergency-card ul {
+            color: #fca5a5;
+            line-height: 1.8;
+        }
+
+        .emergency-card li {
+            margin-bottom: 8px;
+        }
+
+        .emergency-card a {
+            color: #f87171;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .emergency-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-nav {
+                gap: 10px;
+            }
+
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .chat-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .chat-controls {
+                justify-content: space-between;
+            }
+
+            .voice-mode-selector {
+                justify-content: center;
+            }
+
+            .enhanced-chat-input {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .voice-controls {
+                justify-content: center;
+            }
+
+            .audio-controls {
+                justify-content: center;
+            }
+
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+
+            .option-icon {
+                font-size: 2.5rem;
+            }
+
+            .resource-grid,
+            .assessment-grid,
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-btn-prev,
+            .nav-btn-next,
+            .submit-assessment-btn {
+                width: 100%;
+            }
+
+            .results-actions {
+                flex-direction: column;
+            }
+
+            .results-actions .submit-btn {
+                width: 100%;
+            }
+        }
+
+        /* Scrollbar Styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(107, 114, 128, 0.1);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.5);
+        }
+
+        /* Loading Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="language-btn active" onclick="switchLanguage('en')" id="langEn">EN</button>
+        <button class="language-btn" onclick="switchLanguage('mr')" id="langMr">मराठी</button>
+    </div>
+
+    <!-- Main Login Selection -->
+    <div id="loginSelection" class="login-overlay">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🧠 <span data-en="AarogyaTech" data-mr="मानसिक काळजी">AarogyaTech</span></h1>
+                <p><span data-en="Student Mental Health Support Platform" data-mr="विद्यार्थी मानसिक आरोग्य सहाय्य प्लॅटफॉर्म">Student Mental Health Support Platform</span></p>
+            </div>
+            
+            <div class="login-options">
+                <div class="login-option-card" onclick="showStudentLogin()">
+                    <div class="option-icon">👨‍🎓</div>
+                    <h3><span data-en="Student Login" data-mr="विद्यार्थी लॉगिन">Student Login</span></h3>
+                    <p><span data-en="Access AI mental health support and resources" data-mr="AI मानसिक आरोग्य सहाय्य आणि संसाधने मिळवा">Access AI mental health support and resources</span></p>
+                </div>
+                
+                <div class="login-option-card" onclick="showAdminLogin()">
+                    <div class="option-icon">👨‍💼</div>
+                    <h3><span data-en="Admin / Counsellor" data-mr="प्रशासक / समुपदेशक">Admin / Counsellor</span></h3>
+                    <p><span data-en="Access dashboard and management tools" data-mr="डॅशबोर्ड आणि व्यवस्थापन साधने मिळवा">Access dashboard and management tools</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Login Overlay -->
+    <div id="studentLoginOverlay" class="login-overlay" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <button class="back-btn" onclick="showLoginSelection()">← <span data-en="Back" data-mr="परत">Back</span></button>
+                <h1>🧠 <span data-en="AarogyaTech Student" data-mr="मानसिक काळजी विद्यार्थी">AarogyaTech Student</span></h1>
+                <p><span data-en="Student Mental Health Support" data-mr="विद्यार्थी मानसिक आरोग्य सेवा">Student Mental Health Support</span></p>
+            </div>
+            <form class="login-form" onsubmit="handleStudentLogin(event)">
+                <div class="form-group">
+                    <label for="studentEmail"><span data-en="Email" data-mr="ईमेल">Email</span></label>
+                    <input type="email" id="studentEmail" data-placeholder-en="Enter your email"
+                        data-placeholder-mr="तुमचा ईमेल टाका" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword"><span data-en="Password" data-mr="पासवर्ड">Password</span></label>
+                    <input type="password" id="studentPassword" data-placeholder-en="Enter your password"
+                        data-placeholder-mr="तुमचा पासवर्ड टाका" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-btn"><span data-en="Enter AarogyaTech"
+                        data-mr="मानसिक काळजीमध्ये प्रवेश करा">Enter AarogyaTech</span></button>
+            </form>
+            <div class="register-link">
+                <p><span data-en="Demo login: Use any email and password to access"
+                        data-mr="डेमो लॉगिन: प्रवेशासाठी कोणताही ईमेल आणि पासवर्ड वापरा">Demo login: Use any email and password to access</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Overlay -->
+    <div id="adminLoginOverlay" class="login-overlay" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <button class="back-btn" onclick="showLoginSelection()">← <span data-en="Back" data-mr="परत">Back</span></button>
+                <h1>🧠 <span data-en="AarogyaTech Admin" data-mr="मानसिक काळजी प्रशासक">AarogyaTech Admin</span></h1>
+                <p><span data-en="Administrative Dashboard" data-mr="प्रशासकीय डॅशबोर्ड">Administrative Dashboard</span></p>
+            </div>
+            <form class="login-form" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="adminUsername"><span data-en="Username" data-mr="वापरकर्ता नाव">Username</span></label>
+                    <input type="text" id="adminUsername" data-placeholder-en="Enter username" 
+                        data-placeholder-mr="वापरकर्ता नाव टाका" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword"><span data-en="Password" data-mr="पासवर्ड">Password</span></label>
+                    <input type="password" id="adminPassword" data-placeholder-en="Enter password" 
+                        data-placeholder-mr="पासवर्ड टाका" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole"><span data-en="Role" data-mr="भूमिका">Role</span></label>
+                    <select id="userRole" required>
+                        <option value="admin" data-en="Administrator" data-mr="प्रशासक">Administrator</option>
+                        <option value="counselor" data-en="Counselor" data-mr="समुपदेशक">Counselor</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-btn">
+                    <span data-en="Access Dashboard" data-mr="डॅशबोर्डमध्ये प्रवेश करा">Access Dashboard</span>
+                </button>
+            </form>
+            <div class="register-link">
+                <p><span data-en="Demo: admin/admin123 or counselor/counselor123" 
+                    data-mr="डेमो: admin/admin123 किंवा counselor/counselor123">Demo: admin/admin123 or counselor/counselor123</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="container" style="display: none;">
+        <!-- User Info Bar -->
+        <div class="user-info-bar">
+            <div class="user-details">
+                <span><span data-en="Welcome," data-mr="स्वागत,">Welcome,</span> <strong
+                        id="currentUserName">Student</strong></span>
+                <span style="color: #9ca3af;" id="currentUserEmail">student@university.edu</span>
+            </div>
+            <button class="logout-btn" onclick="logout()"><span data-en="Logout"
+                    data-mr="बाहेर पडा">Logout</span></button>
+        </div>
+
+        <div class="header">
+            <h1>🧠 <span data-en="AarogyaTech" data-mr="मानसिक काळजी">AarogyaTech</span></h1>
+            <p><span data-en="Your Digital Mental Health Companion" data-mr="तुमचा डिजिटल मानसिक आरोग्य साथीदार">Your
+                    Digital Mental Health Companion</span></p>
+        </div>
+
+        <div class="emergency-banner">
+            🚨 <span data-en="Emergency? Call National Suicide Prevention Lifeline:"
+                data-mr="आपतकालीन? राष्ट्रीय आत्महत्या प्रतिबंध हेल्पलाइनवर कॉल करा:">Emergency? Call National Suicide
+                Prevention Lifeline:</span> <a href="tel:988">988</a> | <span data-en="Campus Crisis Line:"
+                data-mr="कॅम्पस संकट हेल्पलाइन:">Campus Crisis Line:</span> <a href="tel:+1234567890">+1-234-567-890</a>
+        </div>
+
+        <div class="main-nav">
+            <button class="nav-btn active" onclick="showSection('chat')"><span data-en="AI Voice Support"
+                    data-mr="AI आवाज सहाय्य">AI Voice Support</span></button>
+            <button class="nav-btn" onclick="showSection('screening')"><span data-en="Mental Health Assessment"
+                    data-mr="मानसिक आरोग्य मूल्यांकन">Mental Health Assessment</span></button>
+            <button class="nav-btn" onclick="showSection('booking')"><span data-en="Book Counseling"
+                    data-mr="समुपदेशन बुक करा">Book Counseling</span></button>
+            <button class="nav-btn" onclick="showSection('resources')"><span data-en="Resources"
+                    data-mr="संसाधने">Resources</span></button>
+            <button class="nav-btn" onclick="showSection('peer-support')"><span data-en="Peer Support"
+                    data-mr="समवयस्क सहाय्य">Peer Support</span></button>
+        </div>
+
+        <!-- AI Chat Section -->
+        <div id="chat" class="content-area active">
+            <div class="chat-header">
+                <h2><span data-en="AI Voice Assistant - Mental Health Support"
+                        data-mr="AI आवाज सहाय्यक - मानसिक आरोग्य सहाय्य">AI Voice Assistant - Mental Health Support</span>
+                </h2>
+                <div class="chat-controls">
+                    <div class="ai-language-selector">
+                        <label for="aiLanguageSelect"><span data-en="AI Language:" data-mr="AI भाषा:">AI
+                                Language:</span></label>
+                        <select id="aiLanguageSelect" onchange="setAILanguage(this.value)">
+                            <option value="en" data-en="English" data-mr="इंग्रजी">English</option>
+                            <option value="mr" data-en="Marathi" data-mr="मराठी">Marathi</option>
+                        </select>
+                    </div>
+                    <button class="control-btn" onclick="ChatInterface.clearHistory()" title="Clear Chat">
+                        🗑️ <span data-en="Clear" data-mr="साफ करा">Clear</span>
+                    </button>
+                    <button class="control-btn" onclick="ChatInterface.exportHistory()" title="Export Chat">
+                        💾 <span data-en="Export" data-mr="निर्यात">Export</span>
+                    </button>
+                </div>
+            </div>
+            <p style="margin-bottom: 20px; color: #9ca3af;"><span
+                    data-en="Share what's on your mind using text or voice. I'm here to listen and provide helpful coping strategies with natural, human-like responses. Remember, I'm not a replacement for professional help."
+                    data-mr="आपल्या मनातील गोष्टी मजकूर किंवा आवाजाद्वारे सांगा. मी येथे ऐकण्यासाठी आणि नैसर्गिक, मानवी प्रतिसादांसह उपयुक्त सामना करण्याच्या धोरणे देण्यासाठी आहे. लक्षात ठेवा, मी व्यावसायिक मदतीचा पर्याय नाही.">Share
+                    what's on your mind using text or voice. I'm here to listen and provide helpful coping strategies
+                    with natural, human-like responses. Remember, I'm not a replacement for professional help.</span>
+            </p>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            <span
+                                data-en="Hello! I'm here to support you. How are you feeling today? You can share anything that's bothering you, and I'll do my best to help."
+                                data-mr="नमस्कार! मी तुम्हाला सहाय्य करण्यासाठी येथे आहे. आज तुम्हाला कसे वाटत आहे? तुम्हाला त्रास देणारी कोणतीही गोष्ट सांगू शकता आणि मी मदत करण्याचा सर्वोत्तम प्रयत्न करेन.">Hello!
+                                I'm here to support you. How are you feeling today? You can share anything that's
+                                bothering you, and I'll do my best to help.</span>
+                    </div>
+
+                    <!-- Voice Error Display -->
+                    <div class="voice-error" id="voiceError"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mental Health Assessment Section -->
+        <div id="screening" class="content-area">
+            <div id="screeningHome">
+                <h2><span data-en="Mental Health Assessment Tools" data-mr="मानसिक आरोग्य मूल्यांकन साधने">Mental Health Assessment Tools</span></h2>
+                <p style="margin-bottom: 30px; color: #9ca3af;"><span 
+                    data-en="Complete validated psychological assessments to understand your mental health better. These tools are widely used by healthcare professionals and can help identify areas where you might benefit from additional support."
+                    data-mr="तुमच्या मानसिक आरोग्याची चांगली समज मिळवण्यासाठी प्रमाणित मनोवैज्ञानिक मूल्यांकन पूर्ण करा. ही साधने आरोग्यसेवा व्यावसायिकांद्वारे मोठ्या प्रमाणावर वापरली जातात आणि तुम्हाला अतिरिक्त सहाय्याचा फायदा होऊ शकतील अशी क्षेत्रे ओळखण्यात मदत करू शकतात.">
+                    Complete validated psychological assessments to understand your mental health better. These tools are widely used by healthcare professionals and can help identify areas where you might benefit from additional support.
+                </span></p>
+
+                <div class="assessment-disclaimer" style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <h4 style="color: #fbbf24; margin-bottom: 10px;">⚠️ <span data-en="Important Disclaimer" data-mr="महत्त्वाचा अस्वीकरण">Important Disclaimer</span></h4>
+                    <p style="color: #f59e0b; margin: 0;"><span 
+                        data-en="These screening tools are for educational purposes and initial self-assessment only. They cannot replace professional mental health evaluation or diagnosis. If you score high on any assessment or are experiencing distress, please consult with a qualified mental health professional."
+                        data-mr="ही स्क्रीनिंग साधने केवळ शैक्षणिक उद्देशांसाठी आणि प्रारंभिक स्व-मूल्यांकनासाठी आहेत. ती व्यावसायिक मानसिक आरोग्य मूल्यांकन किंवा निदानाची जागा घेऊ शकत नाहीत. जर तुमही कोणत्याही मूल्यांकनात उच्च गुण मिळवत असाल किंवा त्रास अनुभवत असाल, तर कृपया पात्र मानसिक आरोग्य व्यावसायिकाशी सल्लामसलत करा.">
+                        These screening tools are for educational purposes and initial self-assessment only. They cannot replace professional mental health evaluation or diagnosis. If you score high on any assessment or are experiencing distress, please consult with a qualified mental health professional.
+                    </span></p>
+                </div>
+
+                <div class="assessment-grid">
+                    <div class="assessment-card" onclick="startAssessment('phq9')">
+                        <div class="assessment-icon">🧠</div>
+                        <h3><span data-en="PHQ-9 Depression Screen" data-mr="PHQ-9 नैराश्य तपासणी">PHQ-9 Depression Screen</span></h3>
+                        <p><span data-en="Patient Health Questionnaire - 9 item depression screening tool. Assesses depression severity over the past 2 weeks."
+                            data-mr="रुग्ण आरोग्य प्रश्नावली - 9 आयटम नैराश्य स्क्रीनिंग साधन. गेल्या 2 आठवड्यांमधील नैराश्याची तीव्रता मोजते.">
+                            Patient Health Questionnaire - 9 item depression screening tool. Assesses depression severity over the past 2 weeks.
+                        </span></p>
+                        <div class="assessment-time">⏱️ <span data-en="~3-5 minutes" data-mr="~3-5 मिनिटे">~3-5 minutes</span></div>
+                    </div>
+
+                    <div class="assessment-card" onclick="startAssessment('gad7')">
+                        <div class="assessment-icon">😰</div>
+                        <h3><span data-en="GAD-7 Anxiety Screen" data-mr="GAD-7 चिंता तपासणी">GAD-7 Anxiety Screen</span></h3>
+                        <p><span data-en="Generalized Anxiety Disorder - 7 item screening tool. Measures anxiety symptoms and severity over the past 2 weeks."
+                            data-mr="सामान्यीकृत चिंता विकार - 7 आयटम स्क्रीनिंग साधन. गेल्या 2 आठवड्यांमधील चिंतेची लक्षणे आणि तीव्रता मोजते.">
+                            Generalized Anxiety Disorder - 7 item screening tool. Measures anxiety symptoms and severity over the past 2 weeks.
+                        </span></p>
+                        <div class="assessment-time">⏱️ <span data-en="~2-4 minutes" data-mr="~2-4 मिनिटे">~2-4 minutes</span></div>
+                    </div>
+
+                    <div class="assessment-card" onclick="startAssessment('ghq12')">
+                        <div class="assessment-icon">🌡️</div>
+                        <h3><span data-en="GHQ-12 General Health" data-mr="GHQ-12 सामान्य आरोग्य">GHQ-12 General Health</span></h3>
+                        <p><span data-en="General Health Questionnaire - 12 item tool for detecting general psychological distress and overall mental wellbeing."
+                            data-mr="सामान्य आरोग्य प्रश्नावली - सामान्य मनोवैज्ञानिक त्रास आणि एकूणच मानसिक कल्याण शोधण्यासाठी 12 आयटम साधन.">
+                            General Health Questionnaire - 12 item tool for detecting general psychological distress and overall mental wellbeing.
+                        </span></p>
+                        <div class="assessment-time">⏱️ <span data-en="~3-5 minutes" data-mr="~3-5 मिनिटे">~3-5 minutes</span></div>
+                    </div>
+                </div>
+
+                <div class="previous-assessments" style="margin-top: 40px;">
+                    <h3><span data-en="Your Assessment History" data-mr="तुमचा मूल्यांकन इतिहास">Your Assessment History</span></h3>
+                    <div id="assessmentHistory" class="history-container">
+                        <p style="color: #9ca3af; font-style: italic;"><span 
+                            data-en="No assessments completed yet. Complete an assessment above to track your mental health over time."
+                            data-mr="अजून कोणतेही मूल्यांकन पूर्ण झालेले नाही. वेळोवेळी तुमच्या मानसिक आरोग्याचा मागोवा घेण्यासाठी वरील मूल्यांकन पूर्ण करा.">
+                            No assessments completed yet. Complete an assessment above to track your mental health over time.
+                        </span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHQ-9 Assessment -->
+            <div id="phq9Assessment" class="assessment-detail" style="display: none;">
+                <button class="back-btn" onclick="showScreeningHome()">← <span data-en="Back to Assessments" data-mr="मूल्यांकनांकडे परत">Back to Assessments</span></button>
+                <h2>🧠 <span data-en="PHQ-9 Depression Screening" data-mr="PHQ-9 नैराश्य स्क्रीनिंग">PHQ-9 Depression Screening</span></h2>
+                
+                <div class="assessment-intro">
+                    <p><span data-en="Over the last 2 weeks, how often have you been bothered by any of the following problems? Please select the most accurate response for each question."
+                        data-mr="गेल्या 2 आठवड्यांमध्ये, खालीलपैकी कोणत्याही समस्यांमुळे तुमही किती वेळा त्रासदायक झाला आहात? कृपया प्रत्येक प्रश्नासाठी सर्वात अचूक उत्तर निवडा.">
+                        Over the last 2 weeks, how often have you been bothered by any of the following problems? Please select the most accurate response for each question.
+                    </span></p>
+                </div>
+
+                <form id="phq9Form" class="assessment-form">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="phq9Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Question" data-mr="प्रश्न">Question</span> <span id="phq9Current">1</span> <span data-en="of" data-mr="च्या">of</span> 9
+                    </div>
+
+                    <div class="question-container" data-question="1">
+                        <h4><span data-en="1. Little interest or pleasure in doing things"
+                            data-mr="1. गोष्टी करण्यात थोडा रस किंवा आनंद">
+                            1. Little interest or pleasure in doing things
+                        </span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_4" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_4" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_4" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_4" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="5" style="display: none;">
+                        <h4><span data-en="5. Being so restless that it is hard to sit still" data-mr="5. इतकी अस्वस्थता की शांत बसणे कठीण">5. Being so restless that it is hard to sit still</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_5" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_5" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_5" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_5" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="6" style="display: none;">
+                        <h4><span data-en="6. Becoming easily annoyed or irritable" data-mr="6. सहज चिडचिड होणे किंवा चिडचिड वाटणे">6. Becoming easily annoyed or irritable</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_6" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_6" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_6" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_6" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="7" style="display: none;">
+                        <h4><span data-en="7. Feeling afraid, as if something awful might happen" data-mr="7. भीतीची भावना, जणू काही भयंकर घडेल">7. Feeling afraid, as if something awful might happen</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_7" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_7" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_7" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_7" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="assessment-navigation">
+                        <button type="button" class="nav-btn-prev" onclick="previousQuestion('gad7')" style="display: none;">
+                            <span data-en="Previous" data-mr="मागील">Previous</span>
+                        </button>
+                        <button type="button" class="nav-btn-next" onclick="nextQuestion('gad7')">
+                            <span data-en="Next" data-mr="पुढील">Next</span>
+                        </button>
+                        <button type="button" class="submit-assessment-btn" onclick="submitAssessment('gad7')" style="display: none;">
+                            <span data-en="Complete Assessment" data-mr="मूल्यांकन पूर्ण करा">Complete Assessment</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- GHQ-12 Assessment -->
+            <div id="ghq12Assessment" class="assessment-detail" style="display: none;">
+                <button class="back-btn" onclick="showScreeningHome()">← <span data-en="Back to Assessments" data-mr="मूल्यांकनांकडे परत">Back to Assessments</span></button>
+                <h2>🌡️ <span data-en="GHQ-12 General Health Screening" data-mr="GHQ-12 सामान्य आरोग्य स्क्रीनिंग">GHQ-12 General Health Screening</span></h2>
+                
+                <div class="assessment-intro">
+                    <p><span data-en="We would like to know how your health has been in general over the past few weeks. Please answer ALL the questions by selecting the response that most closely applies to you." data-mr="गेल्या काही आठवड्यांमध्ये तुमचे आरोग्य एकंदरीत कसे होते हे आम्हाला जाणून घ्यायचे आहे. कृपया तुमच्यावर सर्वात जवळून लागू होणारे उत्तर निवडून सर्व प्रश्नांची उत्तरे द्या.">We would like to know how your health has been in general over the past few weeks. Please answer ALL the questions by selecting the response that most closely applies to you.</span></p>
+                </div>
+
+                <form id="ghq12Form" class="assessment-form">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ghq12Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Question" data-mr="प्रश्न">Question</span> <span id="ghq12Current">1</span> <span data-en="of" data-mr="च्या">of</span> 12
+                    </div>
+
+                    <!-- Add all 12 GHQ questions here - showing first few as examples -->
+                    <div class="question-container" data-question="1">
+                        <h4><span data-en="1. Have you recently been able to concentrate on whatever you're doing?" data-mr="1. तुमही अलीकडे जे काही करत आहात त्यावर लक्ष केंद्रित करू शकता का?">1. Have you recently been able to concentrate on whatever you're doing?</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="ghq12_1" value="0"> <span data-en="Better than usual" data-mr="नेहमीपेक्षा चांगले">Better than usual</span></label>
+                            <label><input type="radio" name="ghq12_1" value="0"> <span data-en="Same as usual" data-mr="नेहमीप्रमाणे">Same as usual</span></label>
+                            <label><input type="radio" name="ghq12_1" value="1"> <span data-en="Less than usual" data-mr="नेहमीपेक्षा कमी">Less than usual</span></label>
+                            <label><input type="radio" name="ghq12_1" value="1"> <span data-en="Much less than usual" data-mr="नेहमीपेक्षा खूप कमी">Much less than usual</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Continue with remaining GHQ-12 questions -->
+                    <div class="question-container" data-question="2" style="display: none;">
+                        <h4><span data-en="2. Have you recently lost much sleep over worry?" data-mr="2. तुमही अलीकडे चिंतेमुळे बरीच झोप गमावली आहे का?">2. Have you recently lost much sleep over worry?</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="ghq12_2" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="ghq12_2" value="0"> <span data-en="No more than usual" data-mr="नेहमीपेक्षा जास्त नाही">No more than usual</span></label>
+                            <label><input type="radio" name="ghq12_2" value="1"> <span data-en="Rather more than usual" data-mr="नेहमीपेक्षा जरा जास्त">Rather more than usual</span></label>
+                            <label><input type="radio" name="ghq12_2" value="1"> <span data-en="Much more than usual" data-mr="नेहमीपेक्षा खूप जास्त">Much more than usual</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Additional GHQ-12 questions would continue here -->
+
+                    <div class="assessment-navigation">
+                        <button type="button" class="nav-btn-prev" onclick="previousQuestion('ghq12')" style="display: none;">
+                            <span data-en="Previous" data-mr="मागील">Previous</span>
+                        </button>
+                        <button type="button" class="nav-btn-next" onclick="nextQuestion('ghq12')">
+                            <span data-en="Next" data-mr="पुढील">Next</span>
+                        </button>
+                        <button type="button" class="submit-assessment-btn" onclick="submitAssessment('ghq12')" style="display: none;">
+                            <span data-en="Complete Assessment" data-mr="मूल्यांकन पूर्ण करा">Complete Assessment</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Assessment Results -->
+            <div id="assessmentResults" class="assessment-detail" style="display: none;">
+                <button class="back-btn" onclick="showScreeningHome()">← <span data-en="Back to Assessments" data-mr="मूल्यांकनांकडे परत">Back to Assessments</span></button>
+                <h2>📊 <span data-en="Assessment Results" data-mr="मूल्यांकन परिणाम">Assessment Results</span></h2>
+                
+                <div id="resultsContent">
+                    <!-- Results will be dynamically generated here -->
+                </div>
+
+                <div class="results-actions" style="margin-top: 30px;">
+                    <button class="submit-btn" onclick="saveResults()">
+                        <span data-en="Save to History" data-mr="इतिहासात जतन करा">Save to History</span>
+                    </button>
+                    <button class="submit-btn" onclick="exportResults()">
+                        <span data-en="Export Results" data-mr="परिणाम निर्यात करा">Export Results</span>
+                    </button>
+                    <button class="submit-btn" onclick="scheduleFollowUp()">
+                        <span data-en="Schedule Follow-up" data-mr="पाठपुरावा नियोजित करा">Schedule Follow-up</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Section -->
+        <div id="booking" class="content-area">
+            <h2><span data-en="Book a Confidential Counseling Session" data-mr="गुप्त समुपदेशन सत्र बुक करा">Book a Confidential Counseling Session</span></h2>
+            <p style="margin-bottom: 30px; color: #9ca3af;"><span data-en="Schedule a session with our trained counselors. All appointments are completely confidential." data-mr="आमच्या प्रशिक्षित समुपदेशकांसोबत सत्र नियोजित करा. सर्व भेटी पूर्णपणे गुप्त आहेत.">Schedule a session with our trained counselors. All appointments are completely confidential.</span></p>
+            
+            <form class="booking-form" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label for="studentId"><span data-en="Student ID (Optional - for record keeping)" data-mr="विद्यार्थी आयडी (वैकल्पिक - रेकॉर्ड ठेवण्यासाठी)">Student ID (Optional - for record keeping)</span></label>
+                    <input type="text" id="studentId" data-placeholder-en="Leave blank for complete anonymity" data-placeholder-mr="पूर्ण अज्ञातवासासाठी रिक्त ठेवा" placeholder="Leave blank for complete anonymity">
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferredDate"><span data-en="Preferred Date" data-mr="पसंतीची तारीख">Preferred Date</span></label>
+                    <input type="date" id="preferredDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="preferredTime"><span data-en="Preferred Time" data-mr="पसंतीची वेळ">Preferred Time</span></label>
+                    <select id="preferredTime" required>
+                        <option value=""><span data-en="Select a time" data-mr="वेळ निवडा">Select a time</span></option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sessionType"><span data-en="Session Type" data-mr="सत्राचा प्रकार">Session Type</span></label>
+                    <select id="sessionType" required>
+                        <option value="">Choose session type</option>
+                        <option value="individual">Individual Counseling</option>
+                        <option value="group">Group Session</option>
+                        <option value="crisis">Crisis Intervention</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="concerns"><span data-en="Brief Description of Concerns (Optional)" data-mr="चिंताचे थोडक्यात वर्णन (वैकल्पिक)">Brief Description of Concerns (Optional)</span></label>
+                    <textarea id="concerns" rows="4" placeholder="This helps us assign the most suitable counselor..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactMethod"><span data-en="Preferred Contact Method" data-mr="पसंतीची संपर्क पद्धत">Preferred Contact Method</span></label>
+                    <select id="contactMethod" required>
+                        <option value="">How should we contact you?</option>
+                        <option value="email">Email</option>
+                        <option value="phone">Phone</option>
+                        <option value="campus-message">Campus Message System</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactInfo"><span data-en="Contact Information" data-mr="संपर्क माहिती">Contact Information</span></label>
+                    <input type="text" id="contactInfo" placeholder="Email or phone number" required>
+                </div>
+                
+                <button type="submit" class="submit-btn"><span data-en="Schedule Appointment" data-mr="भेट नियोजित करा">Schedule Appointment</span></button>
+            </form>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resources" class="content-area">
+            <div id="resourcesHome">
+                <h2><span data-en="Mental Wellness Resources" data-mr="मानसिक कल्याण संसाधने">Mental Wellness Resources</span></h2>
+                <p style="margin-bottom: 30px; color: #9ca3af;"><span data-en="Access our collection of self-help tools, guides, and educational materials designed specifically for students." data-mr="विद्यार्थ्यांसाठी विशेषतः डिझाइन केलेल्या स्व-सहाय्य साधने, मार्गदर्शक आणि शैक्षणिक सामग्रीचा आमचा संग्रह पहा.">Access our collection of self-help tools, guides, and educational materials designed specifically for students.</span></p>
+                
+                <div class="resource-grid">
+                    <div class="resource-card" onclick="showResourceDetail('breathing')">
+                        <h3>🫁 <span data-en="Breathing Exercises" data-mr="श्वास व्यायाम">Breathing Exercises</span></h3>
+                        <p><span data-en="Guided breathing techniques for anxiety and stress relief" data-mr="चिंता आणि तणाव कमी करण्यासाठी मार्गदर्शित श्वास तंत्र">Guided breathing techniques for anxiety and stress relief</span></p>
+                    </div>
+                    
+                    <div class="resource-card" onclick="showResourceDetail('meditation')">
+                        <h3>🧘 <span data-en="Meditation Guide" data-mr="ध्यान मार्गदर्शक">Meditation Guide</span></h3>
+                        <p><span data-en="Mindfulness and meditation practices for beginners" data-mr="नवशिक्यांसाठी मनःशांती आणि ध्यान अभ्यास">Mindfulness and meditation practices for beginners</span></p>
+                    </div>
+                    
+                    <div class="resource-card" onclick="showResourceDetail('videos')">
+                        <h3>📺 <span data-en="Mental Health Videos" data-mr="मानसिक आरोग्य व्हिडिओ">Mental Health Videos</span></h3>
+                        <p><span data-en="Curated YouTube videos on mental wellness and coping strategies" data-mr="मानसिक कल्याण आणि सामना करण्याच्या रणनीतींवर निवडक YouTube व्हिडिओ">Curated YouTube videos on mental wellness and coping strategies</span></p>
+                    </div>
+                    
+                    <div class="resource-card" onclick="showResourceDetail('academic')">
+                        <h3>📚 <span data-en="Academic Stress" data-mr="शैक्षणिक तणाव">Academic Stress</span></h3>
+                        <p><span data-en="Managing study stress and exam anxiety effectively" data-mr="अभ्यासाचा तणाव आणि परीक्षेची चिंता प्रभावीपणे व्यवस्थापित करणे">Managing study stress and exam anxiety effectively</span></p>
+                    </div>
+                    
+                    <div class="resource-card" onclick="showResourceDetail('sleep')">
+                        <h3>😴 <span data-en="Sleep Hygiene" data-mr="झोपेची स्वच्छता">Sleep Hygiene</span></h3>
+                        <p><span data-en="Tips for better sleep and managing sleep disorders" data-mr="चांगली झोप आणि झोपेच्या विकारांना व्यवस्थापित करण्यासाठी टिप्स">Tips for better sleep and managing sleep disorders</span></p>
+                    </div>
+                    
+                    <div class="resource-card" onclick="showResourceDetail('emergency')">
+                        <h3>🆘 <span data-en="Crisis Resources" data-mr="संकट संसाधने">Crisis Resources</span></h3>
+                        <p><span data-en="Emergency contacts and immediate help resources" data-mr="आपतकालीन संपर्क आणि तातडी मदत संसाधने">Emergency contacts and immediate help resources</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Detail Views -->
+            <div id="breathingDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>🫁 <span data-en="Breathing Exercises for Stress Relief" data-mr="तणाव कमी करण्यासाठी श्वास व्यायाम">Breathing Exercises for Stress Relief</span></h2>
+                
+                <div class="exercise-card">
+                    <h4><span data-en="4-7-8 Breathing Technique" data-mr="४-७-८ श्वास तंत्र">4-7-8 Breathing Technique</span></h4>
+                    <ol class="exercise-steps">
+                        <li><span data-en="Sit comfortably with your back straight" data-mr="पाठ सरळ ठेवून आरामात बसा">Sit comfortably with your back straight</span></li>
+                        <li><span data-en="Inhale through your nose for 4 counts" data-mr="नाकातून ४ मोजण्यांसाठी श्वास घ्या">Inhale through your nose for 4 counts</span></li>
+                        <li><span data-en="Hold your breath for 7 counts" data-mr="७ मोजण्यांसाठी श्वास रोखा">Hold your breath for 7 counts</span></li>
+                        <li><span data-en="Exhale through your mouth for 8 counts" data-mr="तोंडातून ८ मोजण्यांसाठी श्वास सोडा">Exhale through your mouth for 8 counts</span></li>
+                        <li><span data-en="Repeat 3-4 times" data-mr="३-४ वेळा करा">Repeat 3-4 times</span></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="meditationDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>🧘 <span data-en="Meditation Guide for Students" data-mr="विद्यार्थ्यांसाठी ध्यान मार्गदर्शक">Meditation Guide for Students</span></h2>
+                
+                <div class="meditation-timer">
+                    <h4><span data-en="Guided Meditation Timer" data-mr="मार्गदर्शित ध्यान टाइमर">Guided Meditation Timer</span></h4>
+                    <div class="timer-display" id="timerDisplay">05:00</div>
+                    <button class="timer-btn" onclick="startTimer(5)"><span data-en="5 Min" data-mr="५ मिनिट">5 Min</span></button>
+                    <button class="timer-btn" onclick="startTimer(10)"><span data-en="10 Min" data-mr="१० मिनिट">10 Min</span></button>
+                    <button class="timer-btn" onclick="startTimer(15)"><span data-en="15 Min" data-mr="१५ मिनिट">15 Min</span></button>
+                    <br><br>
+                    <button class="timer-btn" id="timerControl" onclick="toggleTimer()"><span data-en="Start" data-mr="सुरुवात">Start</span></button>
+                    <button class="timer-btn" onclick="resetTimer()"><span data-en="Reset" data-mr="रीसेट">Reset</span></button>
+                </div>
+            </div>
+
+            <div id="videosDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>📺 <span data-en="Mental Health Educational Videos" data-mr="मानसिक आरोग्य शैक्षणिक व्हिडिओ">Mental Health Educational Videos</span></h2>
+                
+                <div class="video-grid">
+                    <div class="video-card">
+                        <h4><span data-en="Understanding Anxiety" data-mr="चिंता समजून घेणे">Understanding Anxiety</span></h4>
+                        <p><span data-en="Learn about anxiety disorders and coping mechanisms" data-mr="चिंता विकार आणि सामना करण्याच्या यंत्रणांबद्दल जाणून घ्या">Learn about anxiety disorders and coping mechanisms</span></p>
+                        <a href="https://www.youtube.com/watch?v=WWloIAQpMcQ" target="_blank" class="video-link">
+                            <span data-en="Watch on YouTube" data-mr="YouTube वर पहा">Watch on YouTube</span> 🎥
+                        </a>
+                    </div>
+                    
+                    <div class="video-card">
+                        <h4><span data-en="Mindfulness for Students" data-mr="विद्यार्थ्यांसाठी मनःशांती">Mindfulness for Students</span></h4>
+                        <p><span data-en="Practical mindfulness techniques for academic life" data-mr="शैक्षणिक जीवनासाठी व्यावहारिक मनःशांती तंत्र">Practical mindfulness techniques for academic life</span></p>
+                        <a href="https://www.youtube.com/watch?v=ZToicYcHIOU" target="_blank" class="video-link">
+                            <span data-en="Watch on YouTube" data-mr="YouTube वर पहा">Watch on YouTube</span> 🎥
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="academicDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>📚 <span data-en="Managing Academic Stress" data-mr="शैक्षणिक तणाव व्यवस्थापित करणे">Managing Academic Stress</span></h2>
+                
+                <div class="tip-box">
+                    <h4>💡 <span data-en="Academic Stress Busters" data-mr="शैक्षणिक तणाव कमी करणारे">Academic Stress Busters</span></h4>
+                    <ul>
+                        <li><span data-en="Break large tasks into smaller, manageable chunks" data-mr="मोठी कामे छोट्या, व्यवस्थापनीय भागांमध्ये विभागून करा">Break large tasks into smaller, manageable chunks</span></li>
+                        <li><span data-en="Use the Pomodoro Technique (25 min work, 5 min break)" data-mr="पोमोडोरो तंत्र वापरा (२५ मिनिट काम, ५ मिनिट विश्रांती)">Use the Pomodoro Technique (25 min work, 5 min break)</span></li>
+                        <li><span data-en="Exercise regularly to reduce stress hormones" data-mr="तणावाचे हार्मोन्स कमी करण्यासाठी नियमित व्यायाम करा">Exercise regularly to reduce stress hormones</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="sleepDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>😴 <span data-en="Sleep Hygiene for Better Mental Health" data-mr="चांगल्या मानसिक आरोग्यासाठी झोपेची स्वच्छता">Sleep Hygiene for Better Mental Health</span></h2>
+                
+                <div class="tip-box">
+                    <h4>💡 <span data-en="Sleep Tips for Students" data-mr="विद्यार्थ्यांसाठी झोपेच्या टिप्स">Sleep Tips for Students</span></h4>
+                    <ul>
+                        <li><span data-en="Maintain a consistent sleep schedule" data-mr="सुसंगत झोपेचे वेळापत्रक ठेवा">Maintain a consistent sleep schedule</span></li>
+                        <li><span data-en="Avoid screens 1 hour before bedtime" data-mr="झोपण्याच्या १ तास आधी स्क्रीन टाळा">Avoid screens 1 hour before bedtime</span></li>
+                        <li><span data-en="Create a relaxing bedtime routine" data-mr="आरामदायक झोपण्याची दिनचर्या तयार करा">Create a relaxing bedtime routine</span></li>
+                        <li><span data-en="Keep your bedroom cool, dark, and quiet" data-mr="तुमची शयनकक्ष थंड, अंधारी आणि शांत ठेवा">Keep your bedroom cool, dark, and quiet</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="emergencyDetail" class="resource-detail" style="display: none;">
+                <button class="back-btn" onclick="showResourcesHome()">← <span data-en="Back to Resources" data-mr="संसाधनांकडे परत">Back to Resources</span></button>
+                <h2>🆘 <span data-en="Crisis Resources & Emergency Support" data-mr="संकट संसाधने आणि आपतकालीन सहाय्य">Crisis Resources & Emergency Support</span></h2>
+                
+                <div class="emergency-card">
+                    <h4>🚨 <span data-en="Immediate Crisis Support" data-mr="तातकाळ संकट सहाय्य">Immediate Crisis Support</span></h4>
+                    <ul>
+                        <li><strong><span data-en="National Suicide Prevention Lifeline:" data-mr="राष्ट्रीय आत्महत्या प्रतिबंध हेल्पलाइन:">National Suicide Prevention Lifeline:</span></strong> <a href="tel:988">988</a></li>
+                        <li><strong><span data-en="Crisis Text Line:" data-mr="संकट मजकूर लाइन:">Crisis Text Line:</span></strong> <span data-en="Text HOME to 741741" data-mr="741741 वर HOME मजकूर पाठवा">Text HOME to 741741</span></li>
+                        <li><strong><span data-en="Campus Crisis Line:" data-mr="कॅम्पस संकट हेल्पलाइन:">Campus Crisis Line:</span></strong> <a href="tel:+1234567890">+1-234-567-890</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Peer Support Section -->
+        <div id="peer-support" class="content-area">
+            <h2><span data-en="Peer Support Community" data-mr="समवयस्क सहाय्य समुदाय">Peer Support Community</span></h2>
+            <p style="margin-bottom: 30px; color: #9ca3af;"><span data-en="Connect with fellow students in a safe, moderated environment. Share experiences and support each other." data-mr="सुरक्षित, नियंत्रित वातावरणात सहकारी विद्यार्थ्यांशी जुळवा. अनुभव सामायिक करा आणि एकमेकांना सहाय्य करा.">Connect with fellow students in a safe, moderated environment. Share experiences and support each other.</span></p>
+            
+            <div style="margin-bottom: 30px;">
+                <button class="submit-btn" onclick="showNewPostForm()"><span data-en="Share Your Story" data-mr="तुमची कहाणी सामायिक करा">Share Your Story</span></button>
+            </div>
+            
+            <div id="newPostForm" style="display: none; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(139, 92, 246, 0.3); padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                <h4 style="color: #c084fc; margin-bottom: 15px;"><span data-en="Share Anonymously" data-mr="अज्ञातपणे सामायिक करा">Share Anonymously</span></h4>
+                <textarea id="newPostContent" rows="4" style="width: 100%; margin: 10px 0; padding: 12px; border-radius: 8px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(139, 92, 246, 0.3); color: #f3f4f6;" data-placeholder-en="Share your experience, ask for advice, or offer support to others..." data-placeholder-mr="तुमचा अनुभव सामायिक करा, सल्ला विचारा किंवा इतरांना सहाय्य ऑफर करा..." placeholder="Share your experience, ask for advice, or offer support to others..."></textarea>
+                <button onclick="submitPost()" class="submit-btn" style="margin-right: 10px;"><span data-en="Post" data-mr="पोस्ट करा">Post</span></button>
+                <button onclick="cancelPost()" style="background: #6b7280; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;"><span data-en="Cancel" data-mr="रद्द करा">Cancel</span></button>
+            </div>
+            
+            <div class="forum-posts" id="forumPosts">
+                <div class="forum-post">
+                    <h4><span data-en="Dealing with Exam Anxiety" data-mr="परीक्षा चिंतेला सामोरे जाणे">Dealing with Exam Anxiety</span></h4>
+                    <div class="post-meta"><span data-en="Anonymous Student • 2 hours ago" data-mr="अज्ञात विद्यार्थी • २ तासांपूर्वी">Anonymous Student • 2 hours ago</span></div>
+                    <p><span data-en="I've been struggling with severe anxiety before exams. My heart races and I can't focus. Has anyone found techniques that actually work?" data-mr="परीक्षेपूर्वी मला तीव्र चिंता होत आहे. माझे हृदय वेगाने धडधडते आणि मी लक्ष केंद्रित करू शकत नाही. कोणाला असे तंत्र सापडले आहेत जे खरोखर काम करतात?">I've been struggling with severe anxiety before exams. My heart races and I can't focus. Has anyone found techniques that actually work?</span></p>
+                    <div class="post-actions">
+                        <button class="support-btn" onclick="showSupport(this)">💙 <span data-en="Support" data-mr="सहाय्य">Support</span> (12)</button>
+                        <button class="reply-btn" onclick="showReplyForm(this)">💬 <span data-en="Reply" data-mr="उत्तर द्या">Reply</span></button>
+                    </div>
+                </div>
+
+                <div class="forum-post">
+                    <h4><span data-en="Feeling Overwhelmed with Course Load" data-mr="अभ्यासक्रमाच्या भाराने भारावून जाणे">Feeling Overwhelmed with Course Load</span></h4>
+                    <div class="post-meta"><span data-en="Anonymous Student • 5 hours ago" data-mr="अज्ञात विद्यार्थी • ५ तासांपूर्वी">Anonymous Student • 5 hours ago</span></div>
+                    <p><span data-en="Taking 6 courses this semester and working part-time. I feel like I'm drowning. Any advice on time management?" data-mr="या सेमेस्टरमध्ये ६ कोर्स घेत आहे आणि अर्धवेळ काम करत आहे. मला वाटते की मी बुडत आहे. वेळ व्यवस्थापनावर काही सल्ला आहे का?">Taking 6 courses this semester and working part-time. I feel like I'm drowning. Any advice on time management?</span></p>
+                    <div class="post-actions">
+                        <button class="support-btn" onclick="showSupport(this)">💙 <span data-en="Support" data-mr="सहाय्य">Support</span> (8)</button>
+                        <button class="reply-btn" onclick="showReplyForm(this)">💬 <span data-en="Reply" data-mr="उत्तर द्या">Reply</span></button>
+                    </div>
+                </div>
+
+                <div class="forum-post">
+                    <h4><span data-en="Success Story: Overcoming Social Anxiety" data-mr="यशाची कहाणी: सामाजिक चिंतेवर मात करणे">Success Story: Overcoming Social Anxiety</span></h4>
+                    <div class="post-meta"><span data-en="Anonymous Student • 1 day ago" data-mr="अज्ञात विद्यार्थी • १ दिवसापूर्वी">Anonymous Student • 1 day ago</span></div>
+                    <p><span data-en="Just wanted to share that I finally joined a study group after months of avoiding social situations. Small steps really do work!" data-mr="फक्त सामायिक करायचे होते की महिन्यांनंतर सामाजिक परिस्थिती टाळल्यानंतर मी शेवटी अभ्यास गटात सामील झालो. छोटी पावले खरोखर काम करतात!">Just wanted to share that I finally joined a study group after months of avoiding social situations. Small steps really do work!</span></p>
+                    <div class="post-actions">
+                        <button class="support-btn" onclick="showSupport(this)">💙 <span data-en="Support" data-mr="सहाय्य">Support</span> (24)</button>
+                        <button class="reply-btn" onclick="showReplyForm(this)">💬 <span data-en="Reply" data-mr="उत्तर द्या">Reply</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentLanguage = 'en';
+        let currentVoiceMode = 'text';
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let currentAudio = null;
+
+        // Assessment functionality
+        let currentAssessment = null;
+        let currentQuestionIndex = 1;
+        let assessmentScores = {};
+        let assessmentHistory = [];
+
+        // Initialize assessment history from memory (no localStorage)
+        function initAssessmentHistory() {
+            assessmentHistory = [];
+            updateAssessmentHistoryDisplay();
+        }
+
+        // Login Selection Functions
+        function showLoginSelection() {
+            document.getElementById('loginSelection').style.display = 'flex';
+            document.getElementById('studentLoginOverlay').style.display = 'none';
+            document.getElementById('adminLoginOverlay').style.display = 'none';
+        }
+
+        function showStudentLogin() {
+            document.getElementById('loginSelection').style.display = 'none';
+            document.getElementById('studentLoginOverlay').style.display = 'flex';
+        }
+
+        function showAdminLogin() {
+            document.getElementById('loginSelection').style.display = 'none';
+            document.getElementById('adminLoginOverlay').style.display = 'flex';
+        }
+
+        // Student Login functionality
+        function handleStudentLogin(event) {
+            console.log('handleStudentLogin called');
+            event.preventDefault();
+
+            const email = document.getElementById('studentEmail').value;
+            const password = document.getElementById('studentPassword').value;
+
+            console.log('Student Email:', email, 'Password length:', password.length);
+
+            if (email && password) {
+                console.log('Student login successful, updating UI');
+
+                // Update user info
+                document.getElementById('currentUserName').textContent = email.split('@')[0];
+                document.getElementById('currentUserEmail').textContent = email;
+
+                // Hide login overlay and show main app
+                document.getElementById('studentLoginOverlay').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+
+                console.log('Student UI updated successfully');
+            } else {
+                console.log('Email or password missing');
+                alert('Please enter both email and password');
+            }
+        }
+
+        // Admin Login functionality
+        function handleAdminLogin(event) {
+            console.log('handleAdminLogin called');
+            event.preventDefault();
+
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            const role = document.getElementById('userRole').value;
+
+            console.log('Admin Username:', username, 'Role:', role, 'Password length:', password.length);
+
+            // Simple demo authentication
+            const validCredentials = {
+                'admin': 'admin123',
+                'counselor': 'counselor123'
+            };
+
+            if (username && password && validCredentials[username] === password) {
+                console.log('Admin login successful, redirecting to dashboard');
+                
+                // Redirect to admin dashboard (in a real app)
+                alert('Admin dashboard would be loaded here. This is a demo version.');
+            } else {
+                console.log('Invalid credentials');
+                alert('Invalid credentials. Use admin/admin123 or counselor/counselor123');
+            }
+        }
+
+        function logout() {
+            console.log('Logout called');
+            // Show login selection and hide main app
+            document.getElementById('loginSelection').style.display = 'flex';
+            document.getElementById('mainApp').style.display = 'none';
+
+            // Clear forms
+            document.getElementById('studentEmail').value = '';
+            document.getElementById('studentPassword').value = '';
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        // Language switching
+        function switchLanguage(lang) {
+            console.log('Switching language to:', lang);
+            currentLanguage = lang;
+
+            // Update language buttons
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang' + lang.charAt(0).toUpperCase() + lang.slice(1)).classList.add('active');
+
+            // Update text content
+            document.querySelectorAll('[data-' + lang + ']').forEach(element => {
+                element.textContent = element.getAttribute('data-' + lang);
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(element => {
+                element.placeholder = element.getAttribute('data-placeholder-' + lang);
+            });
+        }
+
+        // Navigation
+        function showSection(sectionName) {
+            console.log('Showing section:', sectionName);
+
+            // Hide all sections
+            document.querySelectorAll('.content-area').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Find and activate the corresponding nav button
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                if (btn.onclick && btn.onclick.toString().includes(sectionName)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Assessment Navigation
+        function showScreeningHome() {
+            console.log('Showing screening home');
+            
+            // Hide all assessment details
+            document.querySelectorAll('.assessment-detail').forEach(detail => {
+                detail.style.display = 'none';
+            });
+            
+            // Show screening home
+            document.getElementById('screeningHome').style.display = 'block';
+            
+            // Reset current assessment
+            currentAssessment = null;
+            currentQuestionIndex = 1;
+        }
+
+        function startAssessment(assessmentType) {
+            console.log('Starting assessment:', assessmentType);
+            
+            currentAssessment = assessmentType;
+            currentQuestionIndex = 1;
+            assessmentScores = {};
+            
+            // Hide screening home
+            document.getElementById('screeningHome').style.display = 'none';
+            
+            // Show the specific assessment
+            document.getElementById(assessmentType + 'Assessment').style.display = 'block';
+            
+            // Reset form and show first question
+            resetAssessmentForm(assessmentType);
+            showQuestion(assessmentType, 1);
+            updateProgress(assessmentType);
+        }
+
+        function resetAssessmentForm(assessmentType) {
+            const form = document.getElementById(assessmentType + 'Form');
+            if (form) {
+                form.reset();
+                
+                // Hide all questions except first
+                const questions = form.querySelectorAll('.question-container');
+                questions.forEach((q, index) => {
+                    q.style.display = index === 0 ? 'block' : 'none';
+                });
+                
+                // Reset navigation buttons
+                const prevBtn = form.querySelector('.nav-btn-prev');
+                const nextBtn = form.querySelector('.nav-btn-next');
+                const submitBtn = form.querySelector('.submit-assessment-btn');
+                
+                if (prevBtn) prevBtn.style.display = 'none';
+                if (nextBtn) nextBtn.style.display = 'inline-block';
+                if (submitBtn) submitBtn.style.display = 'none';
+            }
+        }
+
+        function showQuestion(assessmentType, questionNumber) {
+            const form = document.getElementById(assessmentType + 'Form');
+            if (!form) return;
+            
+            const questions = form.querySelectorAll('.question-container');
+            
+            // Hide all questions
+            questions.forEach(q => q.style.display = 'none');
+            
+            // Show current question
+            const currentQuestion = form.querySelector(`[data-question="${questionNumber}"]`);
+            if (currentQuestion) {
+                currentQuestion.style.display = 'block';
+            }
+            
+            // Update navigation buttons
+            const prevBtn = form.querySelector('.nav-btn-prev');
+            const nextBtn = form.querySelector('.nav-btn-next');
+            const submitBtn = form.querySelector('.submit-assessment-btn');
+            
+            if (prevBtn) prevBtn.style.display = questionNumber > 1 ? 'inline-block' : 'none';
+            
+            if (questionNumber < questions.length) {
+                if (nextBtn) nextBtn.style.display = 'inline-block';
+                if (submitBtn) submitBtn.style.display = 'none';
+            } else {
+                if (nextBtn) nextBtn.style.display = 'none';
+                if (submitBtn) submitBtn.style.display = 'inline-block';
+            }
+        }
+
+        function nextQuestion(assessmentType) {
+            if (!validateCurrentQuestion(assessmentType)) {
+                alert(currentLanguage === 'en' ? 
+                    'Please select an answer before continuing.' : 
+                    'पुढे जाण्यापूर्वी कृपया उत्तर निवडा.');
+                return;
+            }
+            
+            const totalQuestions = getTotalQuestions(assessmentType);
+            
+            if (currentQuestionIndex < totalQuestions) {
+                currentQuestionIndex++;
+                showQuestion(assessmentType, currentQuestionIndex);
+                updateProgress(assessmentType);
+            }
+        }
+
+        function previousQuestion(assessmentType) {
+            if (currentQuestionIndex > 1) {
+                currentQuestionIndex--;
+                showQuestion(assessmentType, currentQuestionIndex);
+                updateProgress(assessmentType);
+            }
+        }
+
+        function validateCurrentQuestion(assessmentType) {
+            const form = document.getElementById(assessmentType + 'Form');
+            const currentQuestion = form.querySelector(`[data-question="${currentQuestionIndex}"]`);
+            const radios = currentQuestion.querySelectorAll('input[type="radio"]');
+            
+            return Array.from(radios).some(radio => radio.checked);
+        }
+
+        function getTotalQuestions(assessmentType) {
+            const questionCounts = {
+                'phq9': 9,
+                'gad7': 7,
+                'ghq12': 12
+            };
+            return questionCounts[assessmentType] || 0;
+        }
+
+        function updateProgress(assessmentType) {
+            const totalQuestions = getTotalQuestions(assessmentType);
+            const progressPercentage = (currentQuestionIndex / totalQuestions) * 100;
+            
+            const progressBar = document.getElementById(assessmentType + 'Progress');
+            const currentDisplay = document.getElementById(assessmentType + 'Current');
+            
+            if (progressBar) {
+                progressBar.style.width = progressPercentage + '%';
+            }
+            
+            if (currentDisplay) {
+                currentDisplay.textContent = currentQuestionIndex;
+            }
+        }
+
+        function submitAssessment(assessmentType) {
+            console.log('Submitting assessment:', assessmentType);
+            
+            if (!validateAllQuestions(assessmentType)) {
+                alert(currentLanguage === 'en' ? 
+                    'Please answer all questions before submitting.' : 
+                    'सबमिट करण्यापूर्वी कृपया सर्व प्रश्नांची उत्तरे द्या.');
+                return;
+            }
+            
+            // Calculate score
+            const score = calculateAssessmentScore(assessmentType);
+            
+            // Generate results
+            const results = generateAssessmentResults(assessmentType, score);
+            
+            // Show results
+            showAssessmentResults(assessmentType, results);
+        }
+
+        function validateAllQuestions(assessmentType) {
+            const form = document.getElementById(assessmentType + 'Form');
+            const totalQuestions = getTotalQuestions(assessmentType);
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const radios = form.querySelectorAll(`input[name="${assessmentType}_${i}"]`);
+                if (!Array.from(radios).some(radio => radio.checked)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function calculateAssessmentScore(assessmentType) {
+            const form = document.getElementById(assessmentType + 'Form');
+            const totalQuestions = getTotalQuestions(assessmentType);
+            let totalScore = 0;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const checkedRadio = form.querySelector(`input[name="${assessmentType}_${i}"]:checked`);
+                if (checkedRadio) {
+                    totalScore += parseInt(checkedRadio.value);
+                }
+            }
+            
+            return totalScore;
+        }
+
+        function generateAssessmentResults(assessmentType, score) {
+            const results = {
+                assessmentType: assessmentType,
+                score: score,
+                date: new Date().toISOString().split('T')[0],
+                time: new Date().toLocaleTimeString(),
+                severity: '',
+                interpretation: '',
+                recommendations: []
+            };
+            
+            // Generate results based on assessment type and score
+            if (assessmentType === 'phq9') {
+                results.maxScore = 27;
+                results.title = currentLanguage === 'en' ? 'PHQ-9 Depression Results' : 'PHQ-9 नैराश्य परिणाम';
+                
+                if (score <= 4) {
+                    results.severity = currentLanguage === 'en' ? 'Minimal' : 'अल्प';
+                    results.interpretation = currentLanguage === 'en' ? 
+                        'Your responses suggest minimal depression symptoms.' :
+                        'तुमच्या उत्तरांवरून अल्प नैराश्याची लक्षणे दिसत आहेत.';
+                    results.color = '#10b981';
+                } else if (score <= 9) {
+                    results.severity = currentLanguage === 'en' ? 'Mild' : 'सौम्य';
+                    results.interpretation = currentLanguage === 'en' ? 
+                        'Your responses suggest mild depression symptoms.' :
+                        'तुमच्या उत्तरांवरून सौम्य नैराश्याची लक्षणे दिसत आहेत.';
+                    results.color = '#f59e0b';
+                    results.recommendations.push(
+                        currentLanguage === 'en' ? 
+                        'Consider talking to a counselor or therapist' :
+                        'समुपदेशक किंवा चिकित्सकाशी बोलण्याचा विचार करा'
+                    );
+                } else if (score <= 14) {
+                    results.severity = currentLanguage === 'en' ? 'Moderate' : 'मध्यम';
+                    results.interpretation = currentLanguage === 'en' ? 
+                        'Your responses suggest moderate depression symptoms.' :
+                        'तुमच्या उत्तरांवरून मध्यम नैराश्याची लक्षणे दिसत आहेत.';
+                    results.color = '#f97316';
+                    results.recommendations.push(
+                        currentLanguage === 'en' ? 
+                        'Professional mental health support is recommended' :
+                        'व्यावसायिक मानसिक आरोग्य सहाय्याची शिफारस केली जाते'
+                    );
+                } else if (score <= 19) {
+                    results.severity = currentLanguage === 'en' ? 'Moderately Severe' : 'मध्यम तीव्र';
+                    results.interpretation = currentLanguage === 'en' ? 
+                        'Your responses suggest moderately severe depression symptoms.' :
+                        'तुमच्या उत्तरांवरून मध्यम तीव्र नैराश्याची लक्षणे दिसत आहेत.';
+                    results.color = '#dc2626';
+                    results.recommendations.push(
+                        currentLanguage === 'en' ? 
+                        'Seek professional mental health treatment immediately' :
+                        'तातडीने व्यावसायिक मानसिक आरोग्य उपचार घ्या'
+                    );
+                } else {
+                    results.severity = currentLanguage === 'en' ? 'Severe' : 'तीव्र';
+                    results.interpretation = currentLanguage === 'en' ? 
+                        'Your responses suggest severe depression symptoms.' :
+                        'तुमच्या उत्तरांवरून तीव्र नैराश्याची लक्षणे दिसत आहेत.';
+                    results.color = '#991b1b';
+                    results.recommendations.push(
+                        currentLanguage === 'en' ? 
+                        'Urgent professional mental health intervention needed' :
+                        'तातडीच्या व्यावसायिक मानसिक आरोग्य हस्तक्षेपाची आवश्यकता'
+                    );
+                }
+            }
+            // Similar logic for GAD-7 and GHQ-12...
+            
+            return results;
+        }
+
+        function showAssessmentResults(assessmentType, results) {
+            console.log('Showing results for:', assessmentType, results);
+            
+            // Hide current assessment
+            document.getElementById(assessmentType + 'Assessment').style.display = 'none';
+            
+            // Show results screen
+            document.getElementById('assessmentResults').style.display = 'block';
+            
+            // Generate results content
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML = generateResultsHTML(results);
+            
+            // Store current results for actions
+            window.currentResults = results;
+        }
+
+        function generateResultsHTML(results) {
+            const progressPercent = (results.score / results.maxScore) * 100;
+            
+            return `
+                <div class="results-summary">
+                    <h3 style="color: ${results.color}; margin-bottom: 15px;">${results.title}</h3>
+                    
+                    <div class="score-display" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(219, 39, 119, 0.1) 100%); padding: 20px; border-radius: 15px; margin: 20px 0;">
+                        <div class="score-circle" style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                            <div style="font-size: 2.5rem; font-weight: bold; color: ${results.color};">
+                                ${results.score}/${results.maxScore}
+                            </div>
+                        </div>
+                        <div class="score-bar" style="background: rgba(107, 114, 128, 0.3); height: 10px; border-radius: 5px; overflow: hidden;">
+                            <div style="width: ${progressPercent}%; height: 100%; background: ${results.color}; transition: width 0.5s ease;"></div>
+                        </div>
+                        <div style="text-align: center; margin-top: 10px; font-weight: bold; color: ${results.color};">
+                            ${results.severity}
+                        </div>
+                    
+                            <label><input type="radio" name="phq9_1" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_1" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_1" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_1" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="2" style="display: none;">
+                        <h4><span data-en="2. Feeling down, depressed, or hopeless"
+                            data-mr="2. उदास, नैराश्यग्रस्त किंवा निराश वाटणे">
+                            2. Feeling down, depressed, or hopeless
+                        </span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_2" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_2" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_2" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_2" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Additional PHQ-9 questions follow the same pattern -->
+                    <div class="question-container" data-question="3" style="display: none;">
+                        <h4><span data-en="3. Trouble falling or staying asleep, or sleeping too much"
+                            data-mr="3. झोप येण्यात किंवा झोप चालू ठेवण्यात त्रास, किंवा जास्त झोप येणे">
+                            3. Trouble falling or staying asleep, or sleeping too much
+                        </span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_3" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_3" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_3" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_3" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Continue with remaining PHQ-9 questions... -->
+                    <div class="question-container" data-question="4" style="display: none;">
+                        <h4><span data-en="4. Feeling tired or having little energy" data-mr="4. थकवा वाटणे किंवा शक्ती कमी असणे">4. Feeling tired or having little energy</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_4" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_4" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_4" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_4" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="5" style="display: none;">
+                        <h4><span data-en="5. Poor appetite or overeating" data-mr="5. भूक कमी लागणे किंवा जास्त खाणे">5. Poor appetite or overeating</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_5" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_5" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_5" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_5" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="6" style="display: none;">
+                        <h4><span data-en="6. Feeling bad about yourself or that you are a failure or have let yourself or your family down" data-mr="6. स्वतःबद्दल वाईट वाटणे किंवा तुमही अपयशी आहात किंवा तुमही स्वतःला किंवा तुमच्या कुटुंबाला निराश केले आहे असे वाटणे">6. Feeling bad about yourself or that you are a failure or have let yourself or your family down</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_6" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_6" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_6" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_6" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="7" style="display: none;">
+                        <h4><span data-en="7. Trouble concentrating on things, such as reading the newspaper or watching television" data-mr="7. वर्तमानपत्र वाचणे किंवा टेलिविझन पाहणे यासारख्या गोष्टींवर लक्ष केंद्रित करण्यात अडचण">7. Trouble concentrating on things, such as reading the newspaper or watching television</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_7" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_7" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_7" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_7" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="8" style="display: none;">
+                        <h4><span data-en="8. Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual" data-mr="8. इतर लोकांच्या लक्षात येईल इतक्या हळू हळवा किंवा बोलणे, किंवा इतकी अस्वस्थता किंवा बेचैनी की तुमही नेहमीपेक्षा जास्त फिरत आहात">8. Moving or speaking so slowly that other people could have noticed, or being so fidgety or restless that you have been moving around a lot more than usual</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_8" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_8" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_8" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_8" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="9" style="display: none;">
+                        <h4><span data-en="9. Thoughts that you would be better off dead, or of hurting yourself" data-mr="9. तुमही मेलेले असते तर बरे झाले असते किंवा स्वतःला दुखावून घेण्याचे विचार">9. Thoughts that you would be better off dead, or of hurting yourself</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="phq9_9" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="phq9_9" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="phq9_9" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="phq9_9" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="assessment-navigation">
+                        <button type="button" class="nav-btn-prev" onclick="previousQuestion('phq9')" style="display: none;">
+                            <span data-en="Previous" data-mr="मागील">Previous</span>
+                        </button>
+                        <button type="button" class="nav-btn-next" onclick="nextQuestion('phq9')">
+                            <span data-en="Next" data-mr="पुढील">Next</span>
+                        </button>
+                        <button type="button" class="submit-assessment-btn" onclick="submitAssessment('phq9')" style="display: none;">
+                            <span data-en="Complete Assessment" data-mr="मूल्यांकन पूर्ण करा">Complete Assessment</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- GAD-7 Assessment -->
+            <div id="gad7Assessment" class="assessment-detail" style="display: none;">
+                <button class="back-btn" onclick="showScreeningHome()">← <span data-en="Back to Assessments" data-mr="मूल्यांकनांकडे परत">Back to Assessments</span></button>
+                <h2>😰 <span data-en="GAD-7 Anxiety Screening" data-mr="GAD-7 चिंता स्क्रीनिंग">GAD-7 Anxiety Screening</span></h2>
+                
+                <div class="assessment-intro">
+                    <p><span data-en="Over the last 2 weeks, how often have you been bothered by the following problems? Please select the most accurate response for each question." data-mr="गेल्या 2 आठवड्यांमध्ये, खालील समस्यांमुळे तुमही किती वेळा त्रासदायक झाला आहात? कृपया प्रत्येक प्रश्नासाठी सर्वात अचूक उत्तर निवडा.">Over the last 2 weeks, how often have you been bothered by the following problems? Please select the most accurate response for each question.</span></p>
+                </div>
+
+                <form id="gad7Form" class="assessment-form">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="gad7Progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span data-en="Question" data-mr="प्रश्न">Question</span> <span id="gad7Current">1</span> <span data-en="of" data-mr="च्या">of</span> 7
+                    </div>
+
+                    <div class="question-container" data-question="1">
+                        <h4><span data-en="1. Feeling nervous, anxious, or on edge" data-mr="1. चिंताग्रस्त, उत्कंठित किंवा तणावग्रस्त वाटणे">1. Feeling nervous, anxious, or on edge</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_1" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_1" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_1" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_1" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Continue with remaining GAD-7 questions -->
+                    <div class="question-container" data-question="2" style="display: none;">
+                        <h4><span data-en="2. Not being able to stop or control worrying" data-mr="2. चिंता थांबवता किंवा नियंत्रित करता न येणे">2. Not being able to stop or control worrying</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_2" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_2" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_2" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_2" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Add remaining GAD-7 questions 3-7 here with similar structure -->
+                    <div class="question-container" data-question="3" style="display: none;">
+                        <h4><span data-en="3. Worrying too much about different things" data-mr="3. वेगवेगळ्या गोष्टींबद्दल जास्त चिंता करणे">3. Worrying too much about different things</span></h4>
+                        <div class="options">
+                            <label><input type="radio" name="gad7_3" value="0"> <span data-en="Not at all" data-mr="अजिबात नाही">Not at all</span></label>
+                            <label><input type="radio" name="gad7_3" value="1"> <span data-en="Several days" data-mr="कित्येक दिवस">Several days</span></label>
+                            <label><input type="radio" name="gad7_3" value="2"> <span data-en="More than half the days" data-mr="अर्ध्याहून अधिक दिवस">More than half the days</span></label>
+                            <label><input type="radio" name="gad7_3" value="3"> <span data-en="Nearly every day" data-mr="जवळजवळ दररोज">Nearly every day</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question-container" data-question="4" style="display: none;">
+                        <h4><span data-en="4. Trouble relaxing" data-mr="4. आराम करण्यात अडचण">4. Trouble relaxing</span></h4>
+                        <div class="options">
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <!-- Voice Mode Selector -->
+                    <div class="voice-mode-selector">
+                        <button class="mode-btn active" data-mode="text" onclick="setVoiceMode('text')">
+                            <span data-en="Text Only" data-mr="केवळ मजकूर">Text Only</span>
+                        </button>
+                        <button class="mode-btn" data-mode="voice-to-text" onclick="setVoiceMode('voice-to-text')">
+                            <span data-en="Voice to Text" data-mr="आवाज ते मजकूर">Voice to Text</span>
+                        </button>
+                        <button class="mode-btn" data-mode="voice-to-voice" onclick="setVoiceMode('voice-to-voice')">
+                            <span data-en="Voice to Voice" data-mr="आवाज ते आवाज">Voice to Voice</span>
+                        </button>
+                    </div>
+
+                    <!-- Enhanced Chat Input -->
+                    <div class="enhanced-chat-input">
+                        <input type="text" id="chatInput" data-placeholder-en="Type your message here..."
+                            data-placeholder-mr="तुमचा संदेश येथे टाइप करा..." placeholder="Type your message here..."
+                            onkeypress="handleEnter(event)">
+
+                        <!-- Voice Controls -->
+                        <div class="voice-controls">
+                            <button class="voice-btn" id="voiceBtn" title="Start Voice Recording"
+                                style="display: none;">
+                                🎤
+                            </button>
+                            <button class="stop-voice-btn" id="stopVoiceBtn" onclick="stopVoiceRecording()">
+                                <span data-en="Stop" data-mr="थांबा">Stop</span>
+                            </button>
+                            <button class="voice-to-text-btn" id="voiceToTextBtn" onclick="startVoiceToText()"
+                                style="display: none;">
+                                <span data-en="🎤→📝" data-mr="🎤→📝">🎤→📝</span>
+                            </button>
+                        </div>
+
+                        <button class="send-btn" onclick="sendMessage()">
+                            <span data-en="Send" data-mr="पाठवा">Send</span>
+                        </button>
+                    </div>
+
+                    <!-- Voice Indicators -->
+                    <div style="display: flex; align-items: center; margin-top: 10px; gap: 15px; flex-wrap: wrap;">
+                        <div class="voice-indicator" id="voiceIndicator">
+                            <div class="recording-dot"></div>
+                            <span data-en="Listening..." data-mr="ऐकत आहे...">Listening...</span>
+                        </div>
+                        <div class="playback-indicator" id="playbackIndicator">
+                            <div class="sound-wave"></div>
+                            <span data-en="Playing response..." data-mr="उत्तर वाजवत आहे...">Playing response...</span>
+                        </div>
+                        <div class="voice-ready-indicator" id="voiceReadyIndicator">
+                            <div class="ready-pulse"></div>
+                            <span data-en="Ready for your voice..." data-mr="तुमच्या आवाजासाठी तयार...">Ready for your
+                                voice...</span>
+                        </div>
+                        <div class="processing-indicator" id="processingIndicator">
+                            Processing...
+                        </div>
+                        <div class="audio-queue-indicator" id="audioQueueIndicator">
+                            0 in queue
+                        </div>
+                    </div>
+
+                    <!-- Audio Progress Bar -->
+                    <div class="audio-progress-container" id="audioProgressContainer" style="display: none;">
+                        <div class="audio-progress-bar">
+                            <div class="audio-progress-fill" id="audioProgressBar"></div>
+                        </div>
+                        <div class="audio-time-display" id="audioTimeDisplay">0:00 / 0:00</div>
+                    </div>
+
+                    <!-- Audio Playback Controls -->
+                    <div class="audio-controls" id="audioControls" style="display: none;">
+                        <button class="audio-control-btn" id="audioPauseBtn" onclick="AudioPlaybackManager.pause()"
+                            title="Pause">
+                            ⏸️ <span data-en="Pause" data-mr="थांबवा">Pause</span>
+                        </button>
+                        <button class="audio-control-btn" id="audioResumeBtn" onclick="AudioPlaybackManager.resume()"
+                            title="Resume">
+                            ▶️ <span data-en="Resume" data-mr="पुन्हा सुरू करा">Resume</span>
+                        </button>
+                        <button class="audio-control-btn" id="audioStopBtn" onclick="AudioPlaybackManager.stop()"
+                            title="Stop">
+                            ⏹️ <span data-en="Stop" data-mr="थांबा">Stop</span>
+                        </button>
+                        <button class="audio-control-btn" id="audioSkipBtn" onclick="AudioPlaybackManager.skipToNext()"
+                            title="Skip">
+                            ⏭️ <span data-en="Skip" data-mr="वगळा">Skip</span>
+                        </button>
+
+                        <!-- Volume Control -->
+                        <div class="volume-control">
+                            <label for="volumeSlider">🔊</label>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="100"
+                                onchange="AudioPlaybackManager.setVolume(this.value / 100)">
+                        </div>
+
+                        <!-- Speed Control -->
+                        <div class="speed-control">
+                            <label for="speedSlider">⚡</label>
+                            <input type="range" id="speedSlider" min="50" max="200" value="100"
+                                onchange="AudioPlaybackManager.setPlaybackRate(this.value / 100)">
+                            <span id="speedDisplay">1.0x</span>
+                        </div>
+                 
